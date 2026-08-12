@@ -1,0 +1,45 @@
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.header-logo {
+    display: flex;
+    color: var(--accent, var(--marigold));
+}
+
+.header-brand-mark {
+    font-family: "Inter", sans-serif;
+    font-weight: 900;
+    font-size: 42px;
+    letter-spacing: 0.14em;
+    color: var(--chalk);
+}
+
+.header-brand-sub {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--haze);
+}
+
+.header-counter {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    color: var(--haze);
+    letter-spacing: 0.08em;
+    margin-top: var(--space-1)
+}
+
+.header-counter-num {
+    color: var(--accent, var(--marigold));
+}

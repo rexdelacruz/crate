@@ -1,0 +1,34 @@
+.switch {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-1);
+    background: var(--bg-surface, var(--slab));
+    border-radius: 50px;
+    padding: 4px;
+}
+
+.switch-option {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    box-sizing: border-box;
+    font-family: 'Karla', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 0 20px;
+    border-radius: 50px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--haze);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.switch-option.is-active {
+    color: var(--chalk);
+    border-color: var(--accent, var(--marigold));
+}

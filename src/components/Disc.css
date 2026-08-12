@@ -1,0 +1,92 @@
+.disc-wrap {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 20px auto;
+}
+
+.disc {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    background: var(--abyss, #05080A);
+    border: 1px solid var(--edge);
+    box-shadow: var(--shadow-disc, 0 14px 30px rgba(0, 0, 0, .5));
+}
+
+.disc-grooves {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle at 50% 50%,
+            rgba(255, 255, 255, .055) 0 1px,
+            transparent 1px 4px);
+}
+
+.disc-sheen {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg,
+            transparent 0deg,
+            rgba(255, 255, 255, .10) 24deg,
+            transparent 60deg,
+            transparent 190deg,
+            rgba(255, 255, 255, .07) 215deg,
+            transparent 250deg);
+}
+
+.disc-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--accent, var(--marigold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.5s ease;
+}
+
+.disc-logo {
+    display: flex;
+    color: var(--chalk);
+}
+
+.disc-tonearm {
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    width: 90px;
+    height: 90px;
+    transform-origin: 92% 8%;
+    transform: rotate(-26deg);
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.disc-tonearm-bar {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 78px;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--haze), var(--edge));
+    transform-origin: right center;
+    transform: rotate(38deg);
+}
+
+.disc.is-spinning {
+    animation: spin 1.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
