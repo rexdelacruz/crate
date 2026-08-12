@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "./components/Header";
 import Switch from "./components/Switch";
 import Disc from "./components/Disc";
@@ -119,14 +119,36 @@ function App() {
   const [artist, setArtist] = useState("");
   const [resultA, setResultA] = useState(null);
   const [resultB, setResultB] = useState(null);
-  const [crateArtists, setCrateArtists] = useState([]);
-  const [crateSongs, setCrateSongs] = useState([]);
+  const [crateArtists, setCrateArtists] = useState(() => {
+    try {
+      const saved = localStorage.getItem('crate-artists');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [crateSongs, setCrateSongs] = useState(() => {
+    try {
+      const saved = localStorage.getItem('crate-songs');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const [crateTab, setCrateTab] = useState('artists');
   const [toast, setToast] = useState('');
   const [rolling, setRolling] = useState(false);
   const [rollError, setRollError] = useState('');
   const [tagging, setTagging] = useState(false);
   const [tagError, setTagError] = useState('');
+
+  useEffect(() => {
+    localStorage.setItem('crate-artists', JSON.stringify(crateArtists));
+  }, [crateArtists]);
+
+  useEffect(() => {
+    localStorage.setItem('crate-songs', JSON.stringify(crateSongs));
+  }, [crateSongs]);
 
   function pickRandomGenre(){
     const index = Math.floor(Math.random() * SEED_GENRES.length);
